@@ -56,13 +56,37 @@ class CustomList:
             output=output+str(self.array[i]) + ','
         return '['+output[:-1]+']'
 
+    def __getitem__(self, key):
+         if(key >=0 and key<self.size):
+            return self.array[key]
+         else:
+             return "Index Error : Invalid index"
+
+
+    def clear(self):
+        self.size=0
+
+    def insert(self, index, value):
+        if index < 0 or index > self.size:
+            raise IndexError("Index out of bounds")
+        if self.size >= self.capacity:
+            raise OverflowError("Array is full")
+
+        # Shift elements right from the last active element down to index
+        for i in range(self.size, index, -1):
+            self.array[i] = self.array[i - 1]
+
+        self.array[index] = value
+        self.size += 1
+        return self.array[:self.size]
+
 
 myList = CustomList()
 myList.append(1)
 myList.append(2)
 myList.append(3)
-print(len(myList))
-b = myList.pop()
-print(b)
-print(len(myList))
+print(myList[0])
+# myList.clear()
+# print(myList)
+myList.insert(1,70)
 print(myList)
