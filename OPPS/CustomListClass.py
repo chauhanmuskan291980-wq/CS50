@@ -19,9 +19,14 @@ class CustomList:
          self.size = 0
          self.array = self.__create_array(self.capacity)
 
-    def __create_array(self,capacity):
-        #  Create a new referential array with given capacity
-        return (capacity*ctypes.py_object)()
+    def __create_array(self, capacity):
+
+        array = (capacity * ctypes.py_object)()
+
+        for i in range(capacity):
+            array[i] = None
+
+        return array
 
     def __resize(self , new_capacity):
         new_array = self.__create_array(new_capacity) 
@@ -66,19 +71,48 @@ class CustomList:
     def clear(self):
         self.size=0
 
+
     def insert(self, index, value):
         if index < 0 or index > self.size:
             raise IndexError("Index out of bounds")
+        # Resize if array is full
         if self.size >= self.capacity:
-            raise OverflowError("Array is full")
-
-        # Shift elements right from the last active element down to index
+            self.__resize(2 * self.capacity)
+        print("\n--- INSERTION STARTED ---")
+        print(f"Initial Array: {list(self.array)}")
+        # Shift elements right
         for i in range(self.size, index, -1):
+            print(f"\nMoving element from index {i-1} to index {i}")
             self.array[i] = self.array[i - 1]
+            print(f"Array after shifting: {list(self.array)}")
 
+        # Insert value
         self.array[index] = value
+        print(f"\nAfter inserting {value}: {list(self.array)}")
+        # Update size
         self.size += 1
-        return self.array[:self.size]
+        print(f"Updated size: {self.size}")
+        print(f"Final Array: {list(self.array)[:self.size]}")
+
+        return list(self.array)[:self.size]
+    
+    def findIndex(self,value):
+        for i in range(self.size):
+            if(self.array[i]== value):
+                return i
+
+    def remove(self,value):
+        index = self.findIndex(value)
+        for i in range(index,self.size-1,1):
+            print(f"\nMoving element from index {i} to index {i+1}")
+            self.array[i] = self.array[i+1]
+            print(f"Array after shifting: {value}: {list(self.array)}")
+
+        self.size = self.size-1
+        print(f"Updated size: {self.size}")
+        print(f"Final Array: {list(self.array)[:self.size]}")
+
+     
 
 
 myList = CustomList()
@@ -89,4 +123,5 @@ print(myList[0])
 # myList.clear()
 # print(myList)
 myList.insert(1,70)
+myList.remove(3)
 print(myList)
