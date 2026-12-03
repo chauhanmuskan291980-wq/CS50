@@ -2,7 +2,15 @@
 class Node:
     def __init__(self,value):
          self.data = value
-         self.next = Node
+         self.next = None
+
+def print_LL(head):
+    while(head!=None):
+        print(head.data)
+        head = head.next 
+
+    return 
+
 
 first = Node(1)
 second = Node(2)
@@ -13,6 +21,5 @@ first.next = second
 second.next = third
 
 head = first
-print(head.data)
-print(head.next.data)
-print(head.next.next.data)
+
+print_LL(head)
