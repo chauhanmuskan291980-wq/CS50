@@ -1,68 +1,109 @@
-# Create a Node of LL
 class Node:
-    def __init__(self,value):
-         self.data = value
-         self.next = None
+    def __init__(self, value):
+        self.data = value
+        self.next = None
+
 
 def print_LL(head):
-    while(head!=None):
-        print(head.data,end="->")
-        head = head.next 
-
-    return 
-
-def take_input():
-    value = int(input("Enter the value of the Node :--"))
-    head = None
-    while(value!=-1):
-        newNode = Node(value=value)
-        if(head==None):
-            head = newNode
-        else:
-            temp = head
-            while(temp.next!=None):
-                temp =  temp.next
-            temp.next = newNode
-        
-        value = int(input("Enter the value of Node :--"))
-
-    return  head
+    while head is not None:
+        print(head.data, end="->")
+        head = head.next
+    print("None")
 
 
 def take_input_batter():
-    value = int(input("Enter the value of the Node :-"))
+    value = int(input("Enter the value of the Node: "))
+
     head = None
     tail = None
-    while(value!=-1):
-        newNode = Node(value=value)
-        if(head==None):
+
+    while value != -1:
+        newNode = Node(value)
+
+        if head is None:
             head = newNode
             tail = newNode
         else:
             tail.next = newNode
             tail = newNode
-        value = int(input("Enter the value of Node :-"))
 
-    return  head
+        value = int(input("Enter the value of the Node: "))
 
-
-
+    return head
 
 
+def findLength(head):
+    count = 0
+    temp = head
 
-# first = Node(1)
-# second = Node(2)
-# third = Node(3)
+    while temp is not None:
+        temp = temp.next
+        count += 1
 
-# print(id(first),id(second),id(third))
-# first.next = second
-# second.next = third
+    return count
 
-# head = first
 
-# print_LL(head)
+head = take_input_batter()
+print_LL(head)
+def insert_at_head(head,data):
+    newNode = Node(data)
+    newNode.next = head
+    head = newNode
+    return head
 
-# newHead = take_input()
-newTail = take_input_batter()
-# print_LL(newHead)
-print_LL(newTail)
+head = insert_at_head(head,100)
+print_LL(head)
+
+
+def insert_at_tail(head,data):
+        newNode = Node(data)
+        if(head is None):
+            return newNode
+
+        temp = head
+        while(temp.next != None):
+            temp = temp.next
+
+        temp.next = newNode
+        return head
+
+def insert_at_between(head,data,index):
+    newNode = Node(data)
+    if index <0:
+        return head
+    if index == 0:
+        insert_at_head(head)
+    
+    count = 0
+    temp = head
+    while(count<index-1 and temp is not None):
+        temp = temp.next
+        count = count+1
+    if temp is None:
+        return head
+
+    
+
+    newNode.next = temp.next
+    temp.next = newNode
+    return head
+
+
+tail = insert_at_tail(head,100)
+print_LL(tail)
+
+insert = insert_at_between(head,200,3)
+print_LL(insert)
+
+    
+
+
+
+
+
+newHead = take_input_batter()
+
+length = findLength(newHead)
+
+print("Length:", length)
+print_LL(newHead)
