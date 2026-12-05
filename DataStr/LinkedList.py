@@ -29,6 +29,23 @@ def take_input():
     return  head
 
 
+def take_input_batter():
+    value = int(input("Enter the value of the Node :-"))
+    head = None
+    tail = None
+    while(value!=-1):
+        newNode = Node(value=value)
+        if(head==None):
+            head = newNode
+            tail = newNode
+        else:
+            tail.next = newNode
+            tail = newNode
+        value = int(input("Enter the value of Node :-"))
+
+    return  head
+
+
 
 
 
@@ -45,5 +62,7 @@ def take_input():
 
 # print_LL(head)
 
-newHead = take_input()
-print_LL(newHead)
+# newHead = take_input()
+newTail = take_input_batter()
+# print_LL(newHead)
+print_LL(newTail)
