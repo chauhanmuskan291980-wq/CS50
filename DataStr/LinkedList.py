@@ -88,6 +88,39 @@ def insert_at_between(head,data,index):
     temp.next = newNode
     return head
 
+def delete_at_head(head):
+    if head is None:
+        return None
+    head = head.next
+    return head
+
+def detele_at_tail(head):
+    if (head is None or head.next is None):
+        return None
+    
+    temp = head
+    while(temp.next.next!=None):
+        temp = temp.next
+
+    temp.next = None
+    return head
+
+def delete_at_index(head,index):
+    indexing = findLength(head) - index
+    count = 0
+    temp = head
+    while(count!=indexing):
+      
+      temp = temp.next
+      count = count+1
+
+    temp.next = temp.next.next
+    return head
+
+
+ 
+
+
 
 tail = insert_at_tail(head,100)
 print_LL(tail)
@@ -95,15 +128,22 @@ print_LL(tail)
 insert = insert_at_between(head,200,3)
 print_LL(insert)
 
-    
+delete = delete_at_head(head)
+print_LL(delete)
+
+deleteTail = detele_at_tail(head)
+print_LL(deleteTail)
+
+deleteAtIndex = delete_at_index(head,3)
+print_LL(delete_at_index)
 
 
 
 
 
-newHead = take_input_batter()
+# newHead = take_input_batter()
 
-length = findLength(newHead)
+# length = findLength(newHead)
 
-print("Length:", length)
-print_LL(newHead)
+# print("Length:", length)
+# print_LL(newHead)
