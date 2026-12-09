@@ -72,7 +72,7 @@ def insert_at_between(head,data,index):
     if index <0:
         return head
     if index == 0:
-        insert_at_head(head)
+        insert_at_head(head,data)
     
     count = 0
     temp = head
@@ -94,7 +94,7 @@ def delete_at_head(head):
     head = head.next
     return head
 
-def detele_at_tail(head):
+def delete_at_tail(head):
     if (head is None or head.next is None):
         return None
     
@@ -106,16 +106,26 @@ def detele_at_tail(head):
     return head
 
 def delete_at_index(head,index):
-    indexing = findLength(head) - index
-    count = 0
+    if head is None or index < 0:
+        return head
+
+    if index == 0:
+        return delete_at_head(head)
+
     temp = head
-    while(count!=indexing):
-      
-      temp = temp.next
-      count = count+1
+    count = 0
+
+    while count< index-1 and temp is not None:
+        temp = temp.next
+        count += 1
+
+    if temp is None or temp.next is None:
+        return None
 
     temp.next = temp.next.next
     return head
+
+
 
 
  
@@ -131,11 +141,11 @@ print_LL(insert)
 delete = delete_at_head(head)
 print_LL(delete)
 
-deleteTail = detele_at_tail(head)
+deleteTail = delete_at_tail(head)
 print_LL(deleteTail)
 
 deleteAtIndex = delete_at_index(head,3)
-print_LL(delete_at_index)
+print_LL(deleteAtIndex)
 
 
 
