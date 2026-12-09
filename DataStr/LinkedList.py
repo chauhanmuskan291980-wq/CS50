@@ -170,7 +170,15 @@ def find_the_Value(head, value):
 
     return None
 
-
+def find_by_index(head,index):
+    count = 0
+    temp = head
+    while temp is not None:
+        if(count==index):
+            return temp.data
+        count = count+1
+        temp=temp.next
+    return None
 
 
 
