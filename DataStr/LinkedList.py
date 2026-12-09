@@ -180,6 +180,18 @@ def find_by_index(head,index):
         temp=temp.next
     return None
 
+def updateNode(head,valToUpdate , index):
+    count = 0
+    temp = head
+    if temp is None:
+        return None
+    
+    while(count!=index-1):
+        temp =  temp.next
+        count+=1
+    temp.data = valToUpdate
+    return head
+    
 
 
  
@@ -207,6 +219,8 @@ print(value)
 deleteNodeByUsingValue = delete_node_by_itsValue(head,3)
 print_LL(deleteNodeByUsingValue)
 
+updatedLinkedList = updateNode(head,6,3)
+print_LL(updatedLinkedList)
 
 
 
@@ -217,3 +231,33 @@ print_LL(deleteNodeByUsingValue)
 
 # print("Length:", length)
 # print_LL(newHead)
+
+
+# Create
+# Insert
+# Delete
+# Search
+# Traverse / Dispaly
+
+class Node:
+    def __init__(self,data):
+         self.data = data
+         self.next = None
+
+
+class LinkedList:
+    def __init__(self):
+         self.head = None
+
+    def insertAtHead(self,data):
+        pass
+
+    def insertAtIndex(self,data,index):
+        pass
+
+    def updateAtIndex(self,valToUpdate,index):
+        pass
+
+    def printLL(self):
+        pass
+    
