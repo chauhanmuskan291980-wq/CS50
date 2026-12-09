@@ -125,6 +125,52 @@ def delete_at_index(head,index):
     temp.next = temp.next.next
     return head
 
+def delete_node_by_itsValue(head,value):
+    if head is None :
+        return head
+
+    
+    index = find_the_Value(head,value=value)
+
+    if index is None:
+        return head
+
+    if index == 0:
+        return delete_at_head(head)
+
+    temp = head
+    count = 0
+
+
+    while count<index-1:
+        temp = temp.next
+        count = count+1
+
+    if temp is None or temp.next is None:
+        return  None
+
+    temp.next = temp.next.next
+    return head
+    
+
+    
+
+
+
+def find_the_Value(head, value):
+    count = 0
+    temp = head
+
+    while temp is not None:
+        if temp.data == value:
+            return count
+
+        count += 1
+        temp = temp.next
+
+    return None
+
+
 
 
 
@@ -146,6 +192,12 @@ print_LL(deleteTail)
 
 deleteAtIndex = delete_at_index(head,3)
 print_LL(deleteAtIndex)
+
+value = find_the_Value(head,3)
+print(value)
+
+deleteNodeByUsingValue = delete_node_by_itsValue(head,3)
+print_LL(deleteNodeByUsingValue)
 
 
 
