@@ -72,5 +72,54 @@ def findMiddleByUsingTwoPointer(head):
         fast = fast.next.next
     return slow.data
 
-middleByTwoPointer = findMiddleByUsingTwoPointer(head)
-print(middleByTwoPointer)
+# middleByTwoPointer = findMiddleByUsingTwoPointer(head)
+# print(middleByTwoPointer)
+
+
+
+def MargeTwoSortedLinkedList(head1,head2):
+    if head1 is None:
+         return head2
+
+    if head2 is None:
+        return head1
+
+    finalHead = None
+    finalTail = None
+
+    while head1 is not None and head2 is not None:
+        if(head1.data < head2.data):
+            if(finalHead == None):
+                finalHead = head1
+                finalTail = head1
+
+            else:
+                finalTail.next = head1
+                finalTail = head1
+            head1 = head1.next
+
+        else:
+            if(finalHead == None):
+                finalHead = head2
+                finalTail = head2
+            else:
+                finalTail.next = head2
+                finalTail = head2
+            head2 = head2.next
+
+    if head1 is None:
+        finalTail.next = head2
+
+    if head2 is None:
+        finalTail.next = head1
+
+    return finalHead
+     
+
+
+
+
+    
+head1 = take_input_batter()
+head2 = take_input_batter()
+print_LL(MargeTwoSortedLinkedList(head1,head2))
