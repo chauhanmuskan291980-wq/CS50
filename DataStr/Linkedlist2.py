@@ -57,8 +57,8 @@ def findMiddle(head):
         count +=1
     return temp.data
 
-# middleOfTheLinkedList = findMiddle(head)
-# print(middleOfTheLinkedList)
+middleOfTheLinkedList = findMiddle(head)
+print(middleOfTheLinkedList)
 
 
 def findMiddleByUsingTwoPointer(head):
@@ -72,8 +72,8 @@ def findMiddleByUsingTwoPointer(head):
         fast = fast.next.next
     return slow.data
 
-# middleByTwoPointer = findMiddleByUsingTwoPointer(head)
-# print(middleByTwoPointer)
+middleByTwoPointer = findMiddleByUsingTwoPointer(head)
+print(middleByTwoPointer)
 
 
 
@@ -121,9 +121,9 @@ def MargeTwoSortedLinkedList(head1,head2):
 
 
     
-# head1 = take_input_batter()
-# head2 = take_input_batter()
-# print_LL(MargeTwoSortedLinkedList(head1,head2))
+head1 = take_input_batter()
+head2 = take_input_batter()
+print_LL(MargeTwoSortedLinkedList(head1,head2))
 
 
 
