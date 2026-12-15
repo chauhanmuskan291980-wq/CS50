@@ -11,13 +11,13 @@ def factorial(n):
     if n == 1:
         return 1
     smallAnswer = factorial(n-1)
-    print(smallAnswer)
+    # print(smallAnswer)
     answer = n*smallAnswer
-    print(answer)
+    # print(answer)
     return answer
 
 
-print(factorial(5))
+# print(factorial(5))
 
 
 def power2(n):
@@ -30,7 +30,7 @@ def power2(n):
     return  answer
 
 
-print(power2(5))
+# print(power2(5))
 
 
 def sumOfNumbersTillN(n):
@@ -39,6 +39,25 @@ def sumOfNumbersTillN(n):
 
     return n+sumOfNumbersTillN(n-1)
 
-print(sumOfNumbersTillN(10))
+# print(sumOfNumbersTillN(10))
 
+
+def number_of_digits(n):
+    if(n>=1 and n<=9):
+        return 1
+
+    elif(n==0):
+        return 1
     
+    smallNumber = int(n/10)
+    print("small Number",smallNumber)
+    smallAnswer = number_of_digits(smallNumber)
+    print("small Answer",smallAnswer)
+
+    answer = 1+smallAnswer
+    print("Answer",answer)
+    return answer
+
+
+number_of_digits(12345)
+
