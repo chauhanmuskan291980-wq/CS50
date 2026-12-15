@@ -86,7 +86,7 @@ def factHead(n):
     finalAnswer = n* smallAnswer
     return finalAnswer
 
-print(factHead(5))
+# print(factHead(5))
 
 
 def factTail(n,accumulator = 1):
@@ -97,14 +97,14 @@ def factTail(n,accumulator = 1):
     return factTail(n-1,accumulator)
 
 
-print(factTail(5))
+# print(factTail(5))
 
 
 # Print number 1 to N
 # Print number N to 1
 
 def print1ToN(n):
-    if n<0:
+    if n<=0:
        return 
 
     print1ToN(n-1)
@@ -114,10 +114,55 @@ def print1ToN(n):
 # print1ToN(5)  
 
 def printnTo1(n):
-    if n<0:
+    if n<=0:
         return 
 
     print(n)
     printnTo1(n-1)
 
-printnTo1(5)
+# printnTo1(5)/
+
+
+def count_to_n(n):
+    # Your code here
+    result = []
+    if n<=0:
+        return []
+    
+    smallAnswer = count_to_n(n-1)
+    print("Small Answer",smallAnswer)
+    result =  smallAnswer + [n]
+    print("result",result)
+    return result
+
+
+# count_to_n(5)
+
+
+
+# Sum of the digit of a number
+def sumOfDigit(n):
+    if(n>=0 and n<=9):
+        return n
+
+     
+
+    smallAnswer =  int(n/10)
+    print("small Answer",smallAnswer)
+    result =  n%10 + sumOfDigit(smallAnswer)
+    print("result",result)
+    return result
+
+sumOfDigit(12345)
+
+
+# Power of a number with base and expontial
+
+def powerOfBase(base,exp):
+    if exp == 0:
+        return 1
+
+    result = powerOfBase(base,exp-1)
+    return base*result
+
+print(powerOfBase(2,8))
