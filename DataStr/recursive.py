@@ -59,5 +59,42 @@ def number_of_digits(n):
     return answer
 
 
-number_of_digits(12345)
+# number_of_digits(12345)
 
+
+# Fibonicci Series
+
+# 1,1,2,3,5,8
+
+def fibonicci(n):
+    if n==0:
+        return 1
+    
+    if n==1:
+        return 1
+
+    return fibonicci(n-1)+fibonicci(n-2)
+
+# print(fibonicci(5))
+
+
+def factHead(n):
+    if n==0:
+        return 1
+
+    smallAnswer = factHead(n-1)
+    finalAnswer = n* smallAnswer
+    return finalAnswer
+
+print(factHead(5))
+
+
+def factTail(n,accumulator = 1):
+    if(n==0):
+        return accumulator
+
+    accumulator = accumulator*n
+    return factTail(n-1,accumulator)
+
+
+print(factTail(5))
