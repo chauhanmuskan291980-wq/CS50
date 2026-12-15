@@ -31,4 +31,14 @@ def power2(n):
 
 
 print(power2(5))
+
+
+def sumOfNumbersTillN(n):
+    if n==0:
+        return 0
+
+    return n+sumOfNumbersTillN(n-1)
+
+print(sumOfNumbersTillN(10))
+
     
