@@ -98,3 +98,26 @@ def factTail(n,accumulator = 1):
 
 
 print(factTail(5))
+
+
+# Print number 1 to N
+# Print number N to 1
+
+def print1ToN(n):
+    if n<0:
+       return 
+
+    print1ToN(n-1)
+
+    print(n)
+    
+# print1ToN(5)  
+
+def printnTo1(n):
+    if n<0:
+        return 
+
+    print(n)
+    printnTo1(n-1)
+
+printnTo1(5)
